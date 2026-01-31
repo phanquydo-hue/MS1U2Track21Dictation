@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Listening - Session 2 Training</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Library to save as image -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-gap {
+            border-bottom: 2px solid #cbd5e1;
+            background-color: #f8fafc;
+            outline: none;
+            padding: 2px 8px;
+            margin: 0 4px;
+            transition: all 0.2s;
+            font-weight: 600;
+            border-radius: 4px 4px 0 0;
+            text-align: center;
+        }
+
+        .input-gap:focus {
+            background-color: #f1f5f9;
+            border-bottom-color: #3b82f6;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .correct { 
+            color: #059669 !important; 
+            background-color: #ecfdf5 !important; 
+            border-bottom-color: #059669 !important;
+        }
+
+        .incorrect { 
+            color: #dc2626 !important; 
+            background-color: #fef2f2 !important; 
+            border-bottom-color: #dc2626 !important;
+        }
+
+        .answer-reveal { 
+            display: inline-block;
+            font-size: 0.85rem; 
+            color: #7c3aed; 
+            font-weight: 800;
+            margin: 0 4px;
+            padding: 2px 6px;
+            background: #f3e8ff;
+            border-radius: 4px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-active {
+            color: #2563eb;
+            background-color: #eff6ff;
+            border-bottom: 4px solid #2563eb;
+        }
+
+        #reportModal {
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(4px);
+        }
+
+        .no-capture {
+            /* This class will be ignored by script if needed, but mainly for clarity */
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen pb-40">
+    <div id="captureArea" class="max-w-5xl mx-auto p-4 sm:p-8">
+        <!-- Header Section -->
+        <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight uppercase">IELTS Listening Practice</h1>
+                    <p class="text-blue-600 font-semibold flex items-center gap-2 mt-1">
+                        <i data-lucide="book-open" size="18"></i>
+                        Mindset for IELTS Level 1 – Unit 2
+                    </p>
+                </div>
+                <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl flex items-center gap-4 shadow-lg no-capture">
+                    <div class="flex flex-col items-end">
+                        <span class="text-[10px] uppercase font-bold text-slate-400 leading-none mb-1">Current Audio</span>
+                        <span class="font-bold">Track 21</span>
+                    </div>
+                    <div class="w-px h-8 bg-slate-700"></div>
+                    <i data-lucide="headphones" class="text-blue-400"></i>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-blue-50 p-5 rounded-2xl border border-blue-100 no-capture">
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <audio id="mainAudio" controls class="flex-1 h-10">
+                        <source src="https://docs.google.com/uc?export=download&id=1zBaqpfIVY-EgFm8s6W0Xy82T0sfsFOXk" type="audio/mpeg">
+                        Trình duyệt của bạn không hỗ trợ audio player.
+                    </audio>
+                    <!-- External Drive Link Button -->
+                    <a href="https://drive.google.com/file/d/1zBaqpfIVY-EgFm8s6W0Xy82T0sfsFOXk/view?usp=sharing" target="_blank" class="shrink-0 flex items-center gap-2 bg-white text-blue-600 px-4 py-2 rounded-xl font-bold text-xs border border-blue-200 hover:bg-blue-600 hover:text-white transition-all shadow-sm">
+                        <i data-lucide="external-link" size="14"></i>
+                        Mở Google Drive / Tải về
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex mb-8 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 no-capture">
+            <button id="tabQuestions" class="flex-1 py-3.5 text-center font-bold text-slate-500 rounded-xl transition-all tab-active flex items-center justify-center gap-2 uppercase text-sm tracking-wide">
+                <i data-lucide="check-square" size="18"></i> 1. Questions 1-8
+            </button>
+            <button id="tabDictation" class="flex-1 py-3.5 text-center font-bold text-slate-500 rounded-xl transition-all flex items-center justify-center gap-2 uppercase text-sm tracking-wide">
+                <i data-lucide="languages" size="18"></i> 2. Full Dictation
+            </button>
+        </nav>
+
+        <!-- Section 1: Questions -->
+        <div id="sectionQuestions" class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+                <div class="flex items-center gap-3 mb-6 border-b pb-4">
+                    <span class="bg-blue-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold">1-5</span>
+                    <h2 class="text-xl font-bold text-slate-800">Short-Answer Questions</h2>
+                </div>
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg mb-8">
+                    <p class="text-amber-900 text-xs font-bold uppercase leading-relaxed">WRITE NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.</p>
+                </div>
+                
+                <div class="space-y-8">
+                    <div class="flex flex-col gap-3">
+                        <p class="font-semibold text-slate-700">1. What kind of tour did the woman do?</p>
+                        <input type="text" data-answer="bike,cycle,cycling" class="input-gap w-full max-w-md q-input py-2">
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <p class="font-semibold text-slate-700">2. How did she find out about the tour?</p>
+                        <input type="text" data-answer="email,by email" class="input-gap w-full max-w-md q-input py-2">
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <p class="font-semibold text-slate-700">3. How many people were on the tour?</p>
+                        <input type="text" data-answer="8,eight" class="input-gap w-full max-w-md q-input py-2">
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <p class="font-semibold text-slate-700">4. What is the address of the hire shop?</p>
+                        <input type="text" data-answer="22 Barkway Street" class="input-gap w-full max-w-md q-input py-2">
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <p class="font-semibold text-slate-700">5. How much did each student in the group pay?</p>
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-bold text-slate-300">$</span>
+                            <input type="text" data-answer="15,fifteen" class="input-gap w-40 q-input py-2">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 pt-10 border-t border-slate-100">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="bg-blue-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold">6-7</span>
+                        <h2 class="text-xl font-bold text-slate-800 italic">Which TWO items were included in the cost of the hire?</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2 tracking-widest">Item 6</label>
+                            <input type="text" data-answer="helmet,lock" class="input-gap w-full q-input py-2">
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2 tracking-widest">Item 7</label>
+                            <input type="text" data-answer="lock,helmet" class="input-gap w-full q-input py-2">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 pt-10 border-t border-slate-100">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-blue-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold">8</span>
+                        <h2 class="text-xl font-bold text-slate-800">What is the website address of the hire shop?</h2>
+                    </div>
+                    <input type="text" data-answer="tradelectric.com" class="input-gap w-full max-w-md q-input py-2" placeholder="tradelectric.com">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Dictation -->
+        <div id="sectionDictation" class="hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+                <div class="flex items-center justify-between mb-8 border-b pb-4">
+                    <h2 class="text-2xl font-black text-slate-900 tracking-tight uppercase">Transcript</h2>
+                    <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Dictation Exercise</span>
+                </div>
+                
+                <div class="space-y-10 leading-[2.8rem] text-slate-700 text-lg">
+                    <!-- BLOCK 1 -->
+                    <div>
+                        <div class="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4">Questions 1 – 2 – 3</div>
+                        <div class="space-y-8">
+                            <div class="flex gap-4">
+                                <span class="font-bold text-blue-600 w-12 text-right shrink-0 uppercase text-sm mt-2">Jon:</span>
+                                <p class="flex-1">So, how's your very first week at university going, Rita? It's <input type="text" data-answer="Orientation" class="input-gap w-40 d-input"> Week for all you new students, isn't it?</p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-rose-500 w-12 text-right shrink-0 uppercase text-sm mt-2">Rita:</span>
+                                <p class="flex-1">
+                                    Yes, that's right - Orientation Week. Yes, it's great <input type="text" data-answer="fun" class="input-gap w-24 d-input"> - there are so many different <input type="text" data-answer="events" class="input-gap w-28 d-input"> going on to help us make <input type="text" data-answer="friends" class="input-gap w-32 d-input"> and find our <input type="text" data-answer="way" class="input-gap w-20 d-input"> around the university. And to get around the city, come to that! But you'll remember all that, Jon. You were a new student once!
+                                </p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-blue-600 w-12 text-right shrink-0 uppercase text-sm mt-2">Jon:</span>
+                                <p class="flex-1">
+                                    That's true. I remember I went on a <input type="text" data-answer="walking" class="input-gap w-32 d-input"> tour of the city on my first day. And I think some students did a <input type="text" data-answer="bus" class="input-gap w-20 d-input"> tour.
+                                </p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-rose-500 w-12 text-right shrink-0 uppercase text-sm mt-2">Rita:</span>
+                                <p class="flex-1">
+                                    Well, I did a <input type="text" data-answer="bike" class="input-gap w-20 d-input"> tour - I was sent an <input type="text" data-answer="email" class="input-gap w-24 d-input"> about it and I decided to <input type="text" data-answer="sign" class="input-gap w-20 d-input"> up. There were only <input type="text" data-answer="eight,8" class="input-gap w-16 d-input"> people and there were <input type="text" data-answer="seven,7" class="input-gap w-16 d-input"> other <input type="text" data-answer="names" class="input-gap w-24 d-input"> on the list already, so I got the very <input type="text" data-answer="last" class="input-gap w-16 d-input"> place.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOCK 2 -->
+                    <div class="pt-10 border-t border-slate-100">
+                        <div class="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4">Question 4</div>
+                        <div class="space-y-8">
+                            <div class="flex gap-4">
+                                <span class="font-bold text-blue-600 w-12 text-right shrink-0 uppercase text-sm mt-2">Jon:</span>
+                                <p class="flex-1">I didn't know you had a <input type="text" data-answer="bike" class="input-gap w-20 d-input">.</p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-rose-500 w-12 text-right shrink-0 uppercase text-sm mt-2">Rita:</span>
+                                <p class="flex-1">
+                                    I don't have a bike but that <input type="text" data-answer="didn't" class="input-gap w-20 d-input"> <input type="text" data-answer="matter" class="input-gap w-24 d-input">. We all <input type="text" data-answer="hired" class="input-gap w-20 d-input"> them - from a little cycle hire <input type="text" data-answer="shop" class="input-gap w-20 d-input"> on Barkway Street. You probably know the place.
+                                </p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-blue-600 w-12 text-right shrink-0 uppercase text-sm mt-2">Jon:</span>
+                                <p class="flex-1">Barclay Street? Do you mean the '<input type="text" data-answer="Barclay Street" class="input-gap w-32 d-input">' on <input type="text" data-answer="campus" class="input-gap w-24 d-input">?</p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-rose-500 w-12 text-right shrink-0 uppercase text-sm mt-2">Rita:</span>
+                                <p class="flex-1">
+                                    No, it's <input type="text" data-answer="Barkway" class="input-gap w-24 d-input"> Street - B-A-R-K-W-A-Y. Number <input type="text" data-answer="22" class="input-gap w-16 d-input"> Barkway Street, to be exact. It was great - we could choose a <input type="text" data-answer="traditional" class="input-gap w-32 d-input"> bike or an <input type="text" data-answer="electric" class="input-gap w-24 d-input"> one.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOCK 3 -->
+                    <div class="pt-10 border-t border-slate-100">
+                        <div class="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4">Questions 5 – 6 – 7</div>
+                        <div class="space-y-8">
+                            <div class="flex gap-4">
+                                <span class="font-bold text-blue-600 w-12 text-right shrink-0 uppercase text-sm mt-2">Jon:</span>
+                                <p class="flex-1">So I take it you went <input type="text" data-answer="electric" class="input-gap w-24 d-input">!</p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-rose-500 w-12 text-right shrink-0 uppercase text-sm mt-2">Rita:</span>
+                                <p class="flex-1">
+                                    Yes, of course I did! Well, think about it - why ride a traditional bike when you can get around the city much <input type="text" data-answer="faster" class="input-gap w-20 d-input"> on an electric one! And because there was a group of us, it wasn't too <input type="text" data-answer="expensive" class="input-gap w-28 d-input">. In fact the cycle hire was only <input type="text" data-answer="120" class="input-gap w-16 d-input"> for the whole group. So the cost was only <input type="text" data-answer="15,fifteen" class="input-gap w-16 d-input"> per person and that was for <input type="text" data-answer="three,3" class="input-gap w-16 d-input"> whole hours!
+                                </p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-blue-600 w-12 text-right shrink-0 uppercase text-sm mt-2">Jon:</span>
+                                <p class="flex-1">Did you say <input type="text" data-answer="50,fifty" class="input-gap w-16 d-input">?</p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-rose-500 w-12 text-right shrink-0 uppercase text-sm mt-2">Rita:</span>
+                                <p class="flex-1">
+                                    No, $<input type="text" data-answer="15,fifteen" class="input-gap w-16 d-input">. So I thought it was really quite <input type="text" data-answer="cheap" class="input-gap w-20 d-input">. And I didn't have to <input type="text" data-answer="bring" class="input-gap w-16 d-input"> along a <input type="text" data-answer="helmet" class="input-gap w-20 d-input"> to wear either. That was <input type="text" data-answer="included" class="input-gap w-24 d-input"> - and we also got a <input type="text" data-answer="lock" class="input-gap w-16 d-input">, so it was easy to park our bikes safely when we wanted to stop and take a break!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOCK 4 -->
+                    <div class="pt-10 border-t border-slate-100">
+                        <div class="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4">Final Part</div>
+                        <div class="space-y-8">
+                            <div class="flex gap-4">
+                                <span class="font-bold text-blue-600 w-12 text-right shrink-0 uppercase text-sm mt-2">Jon:</span>
+                                <p class="flex-1">
+                                    Sounds good. Have you got the <input type="text" data-answer="website" class="input-gap w-28 d-input"> <input type="text" data-answer="address" class="input-gap w-28 d-input"> of the place you got your bike from? I quite like the idea of doing a bike tour.
+                                </p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-rose-500 w-12 text-right shrink-0 uppercase text-sm mt-2">Rita:</span>
+                                <p class="flex-1">
+                                    Yes - it's a really <input type="text" data-answer="easy" class="input-gap w-20 d-input"> one to remember. It's tradelectric.com
+                                </p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-blue-600 w-12 text-right shrink-0 uppercase text-sm mt-2">Jon:</span>
+                                <p class="flex-1">Can you say that again?</p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-rose-500 w-12 text-right shrink-0 uppercase text-sm mt-2">Rita:</span>
+                                <p class="flex-1"><input type="text" data-answer="tradelectric" class="input-gap w-32 d-input"> – T-R-A-D-E-L-E-C-T-R-I-C all one word dot com.</p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-blue-600 w-12 text-right shrink-0 uppercase text-sm mt-2">Jon:</span>
+                                <p class="flex-1">Thanks, Rita.</p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-rose-500 w-12 text-right shrink-0 uppercase text-sm mt-2">Rita:</span>
+                                <p class="flex-1">
+                                    No problem. Hey, maybe we can do a bike tour together. I'd love to cycle as far as the <input type="text" data-answer="harbour" class="input-gap w-24 d-input"> next time.
+                                </p>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="font-bold text-blue-600 w-12 text-right shrink-0 uppercase text-sm mt-2">Jon:</span>
+                                <p class="flex-1">Great! That's a <input type="text" data-answer="date" class="input-gap w-20 d-input"> then!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Bottom Toolbar -->
+        <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 p-5 shadow-[0_-10px_30px_-15px_rgba(0,0,0,0.1)] z-50">
+            <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div id="quickScore" class="hidden">
+                    <div class="bg-slate-900 text-white px-4 py-2 rounded-xl flex items-center gap-3">
+                        <span class="text-[10px] font-black text-slate-400 uppercase">Score</span>
+                        <span class="font-black"><span id="qScoreVal" class="text-blue-400">0</span>/<span id="qTotalVal">0</span></span>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button id="resetBtn" class="px-5 py-3 bg-slate-100 text-slate-600 rounded-xl hover:bg-slate-200 transition-all flex items-center gap-2 font-bold text-xs uppercase tracking-widest">
+                        <i data-lucide="rotate-ccw" size="16"></i> Clear
+                    </button>
+                    <button id="submitBtn" class="px-10 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-95 transition-all flex items-center gap-2 font-black shadow-xl shadow-blue-200 text-xs uppercase tracking-widest">
+                        <i data-lucide="award" size="16"></i> Check & Report
+                    </button>
+                    <button id="showAnswersBtn" class="px-5 py-3 bg-purple-600 text-white rounded-xl hover:bg-purple-700 active:scale-95 transition-all flex items-center gap-2 font-bold shadow-xl shadow-purple-200 text-xs uppercase tracking-widest">
+                        <i data-lucide="eye" size="16"></i> Key
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REPORT MODAL -->
+    <div id="reportModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden animate-in zoom-in duration-300">
+            <div id="reportContent" class="p-8">
+                <div class="flex justify-center mb-6">
+                    <div id="scoreCircle" class="w-32 h-32 rounded-full border-8 border-blue-600 flex flex-col items-center justify-center">
+                        <span id="percentResult" class="text-3xl font-black text-slate-900 leading-none">0%</span>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase mt-1 tracking-tighter">Correct</span>
+                    </div>
+                </div>
+                
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-black text-slate-900 uppercase tracking-tight mb-2">Result Report</h3>
+                    <p id="gradeMessage" class="text-blue-600 font-bold italic">Excellent performance!</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-center">
+                        <span class="block text-[10px] font-black text-slate-400 uppercase mb-1">Total Items</span>
+                        <span id="totalItemsReport" class="text-2xl font-black text-slate-900">0</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-center">
+                        <span class="block text-[10px] font-black text-slate-400 uppercase mb-1">Correct</span>
+                        <span id="correctItemsReport" class="text-2xl font-black text-emerald-600">0</span>
+                    </div>
+                </div>
+
+                <div class="text-[10px] text-slate-400 font-bold text-center uppercase tracking-widest border-t pt-4">
+                    Mindset for IELTS Level 1 • Session 2 Report
+                </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 flex flex-col gap-2">
+                <button id="saveImageBtn" class="w-full py-4 bg-slate-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-slate-800 transition-all">
+                    <i data-lucide="download" size="18"></i> Save Result as Image
+                </button>
+                <button id="closeReportBtn" class="w-full py-3 text-slate-500 font-bold text-xs uppercase tracking-widest hover:text-slate-700 transition-all">
+                    Close Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        let activeTab = 'questions';
+
+        const tabQ = document.getElementById('tabQuestions');
+        const tabD = document.getElementById('tabDictation');
+        const sectionQ = document.getElementById('sectionQuestions');
+        const sectionD = document.getElementById('sectionDictation');
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const showAnswersBtn = document.getElementById('showAnswersBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        
+        // Report Modal Elements
+        const reportModal = document.getElementById('reportModal');
+        const closeReportBtn = document.getElementById('closeReportBtn');
+        const saveImageBtn = document.getElementById('saveImageBtn');
+        const percentResult = document.getElementById('percentResult');
+        const totalItemsReport = document.getElementById('totalItemsReport');
+        const correctItemsReport = document.getElementById('correctItemsReport');
+        const gradeMessage = document.getElementById('gradeMessage');
+        const scoreCircle = document.getElementById('scoreCircle');
+
+        // Tab Handling
+        tabQ.addEventListener('click', () => {
+            activeTab = 'questions';
+            tabQ.classList.add('tab-active');
+            tabD.classList.remove('tab-active');
+            sectionQ.classList.remove('hidden');
+            sectionD.classList.add('hidden');
+        });
+
+        tabD.addEventListener('click', () => {
+            activeTab = 'dictation';
+            tabD.classList.add('tab-active');
+            tabQ.classList.remove('tab-active');
+            sectionD.classList.remove('hidden');
+            sectionQ.classList.add('hidden');
+        });
+
+        // Main Check Logic
+        function checkWork() {
+            const selector = activeTab === 'questions' ? '.q-input' : '.d-input';
+            const inputs = document.querySelectorAll(selector);
+            let score = 0;
+            const total = inputs.length;
+
+            inputs.forEach(input => {
+                const userVal = input.value.trim().toLowerCase();
+                const solutions = input.dataset.answer.split(',').map(s => s.trim().toLowerCase());
+                
+                if (userVal === "") {
+                    input.classList.remove('correct', 'incorrect');
+                } else if (solutions.includes(userVal)) {
+                    input.classList.add('correct');
+                    input.classList.remove('incorrect');
+                    score++;
+                } else {
+                    input.classList.add('incorrect');
+                    input.classList.remove('correct');
+                }
+            });
+
+            showReport(score, total);
+        }
+
+        function showReport(score, total) {
+            const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+            
+            percentResult.textContent = percent + '%';
+            totalItemsReport.textContent = total;
+            correctItemsReport.textContent = score;
+
+            // Grades
+            if (percent >= 90) {
+                gradeMessage.textContent = "Outstanding! Perfect Score!";
+                gradeMessage.className = "text-emerald-600 font-bold italic";
+                scoreCircle.style.borderColor = "#059669";
+            } else if (percent >= 70) {
+                gradeMessage.textContent = "Great job! Keep it up!";
+                gradeMessage.className = "text-blue-600 font-bold italic";
+                scoreCircle.style.borderColor = "#2563eb";
+            } else if (percent >= 50) {
+                gradeMessage.textContent = "Good effort! Let's review the audio.";
+                gradeMessage.className = "text-amber-600 font-bold italic";
+                scoreCircle.style.borderColor = "#d97706";
+            } else {
+                gradeMessage.textContent = "Keep practicing! Listen again carefully.";
+                gradeMessage.className = "text-rose-600 font-bold italic";
+                scoreCircle.style.borderColor = "#e11d48";
+            }
+
+            reportModal.classList.remove('hidden');
+        }
+
+        // Save Image Function
+        function saveAsImage() {
+            const captureArea = document.getElementById('reportContent');
+            const btn = document.getElementById('saveImageBtn');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<span class="animate-pulse">Generating image...</span>';
+            btn.disabled = true;
+
+            html2canvas(captureArea, {
+                backgroundColor: '#ffffff',
+                scale: 2, // Higher quality
+                logging: false,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `IELTS_Result_${new Date().getTime()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                btn.innerHTML = '<i data-lucide="check" size="18"></i> Saved!';
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    lucide.createIcons();
+                }, 2000);
+            });
+        }
+
+        function toggleKey() {
+            const selector = activeTab === 'questions' ? '.q-input' : '.d-input';
+            const inputs = document.querySelectorAll(selector);
+            const isShowing = showAnswersBtn.dataset.showing === "true";
+
+            inputs.forEach(input => {
+                let keySpan = input.nextElementSibling;
+                const hasKey = keySpan && keySpan.classList.contains('answer-reveal');
+
+                if (!isShowing) {
+                    if (!hasKey) {
+                        keySpan = document.createElement('span');
+                        keySpan.className = 'answer-reveal';
+                        const firstAns = input.dataset.answer.split(',')[0];
+                        keySpan.textContent = firstAns;
+                        input.insertAdjacentElement('afterend', keySpan);
+                    } else {
+                        keySpan.classList.remove('hidden');
+                    }
+                } else {
+                    if (hasKey) keySpan.classList.add('hidden');
+                }
+            });
+
+            if (!isShowing) {
+                showAnswersBtn.innerHTML = '<i data-lucide="eye-off" size="16"></i> Hide';
+                showAnswersBtn.dataset.showing = "true";
+            } else {
+                showAnswersBtn.innerHTML = '<i data-lucide="eye" size="16"></i> Key';
+                showAnswersBtn.dataset.showing = "false";
+            }
+            lucide.createIcons();
+        }
+
+        function resetWork() {
+            const selector = activeTab === 'questions' ? '.q-input' : '.d-input';
+            const inputs = document.querySelectorAll(selector);
+            inputs.forEach(input => {
+                input.value = "";
+                input.classList.remove('correct', 'incorrect');
+                const key = input.nextElementSibling;
+                if (key && key.classList.contains('answer-reveal')) key.remove();
+            });
+            showAnswersBtn.dataset.showing = "false";
+            showAnswersBtn.innerHTML = '<i data-lucide="eye" size="16"></i> Key';
+            lucide.createIcons();
+        }
+
+        submitBtn.addEventListener('click', checkWork);
+        showAnswersBtn.addEventListener('click', toggleKey);
+        resetBtn.addEventListener('click', resetWork);
+        closeReportBtn.addEventListener('click', () => reportModal.classList.add('hidden'));
+        saveImageBtn.addEventListener('click', saveAsImage);
+
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkWork();
+        });
+    </script>
+</body>
+</html>
